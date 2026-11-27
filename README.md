@@ -52,6 +52,7 @@ KalaSetu aims to support local artisans and promote India's traditional craft he
 
 \`\`\`bash
 git clone https://github.com/pavithralakshmiv/KalaSetu.git
+
 cd KalaSetu
 \`\`\`
 
