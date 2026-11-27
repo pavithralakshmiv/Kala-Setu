@@ -122,18 +122,149 @@ export function AdminProducts() {
 }
 
 /* ---------- Orders ---------- */
+
+/* ---------- Orders ---------- */
 export function AdminOrders() {
-  const res = useAdminData(); const { toast, confirm } = useUI(); const [tab, setTab] = useState('all')
+  const res = useAdminData()
+  const { toast, confirm } = useUI()
+  const [tab, setTab] = useState('all')
+
   if (res.error) return <ErrorState error={res.error} retry={res.reload} />
   if (!res.data) return <Skeleton className="h-64" />
+
   const d = res.data
   const rows = d.orders.filter((o) => tab === 'all' || o.status === tab)
-  const cancel = async (o) => { if (await confirm({ title: `Cancel ${orderNo(o.id)}?`, message: 'Stock is restored and the customer is notified.', confirmText: 'Cancel order', danger: true })) { try { await setOrderStatus(o.id, 'cancelled', 'Cancelled by admin'); toast.success('Order cancelled'); res.reload() } catch (e) { toast.error(e) } } }
+
+  const nextStatus = {
+    pending: 'confirmed',
+    confirmed: 'processing',
+    processing: 'shipped',
+    shipped: 'delivered',
+  }
+
+  const updateStatus = async (o, status) => {
+    try {
+      await setOrderStatus(o.id, status, `Updated by admin to ${status}`)
+      toast.success(`Order ${status}`)
+      res.reload()
+    } catch (e) {
+      toast.error(e)
+    }
+  }
+
+  const cancel = async (o) => {
+    if (await confirm({
+      title: `Cancel ${orderNo(o.id)}?`,
+      message: 'Stock is restored and the customer is notified.',
+      confirmText: 'Cancel order',
+      danger: true
+    })) {
+      try {
+        await setOrderStatus(o.id, 'cancelled', 'Cancelled by admin')
+        toast.success('Order cancelled')
+        res.reload()
+      } catch (e) {
+        toast.error(e)
+      }
+    }
+  }
+
   return (
     <div>
-      <PageHeader title="Orders" actions={<button className="btn-outline" onClick={() => downloadCSV(d.orders.map((o) => ({ order: orderNo(o.id), date: o.created_at.slice(0, 10), status: o.status, total: o.total, payment: o.payment_method, city: o.shipping_address?.city })), 'orders.csv')}><Download size={15} />Export</button>} />
-      <Tabs value={tab} onChange={setTab} className="mb-4" tabs={['all', ...ORDER_STATUSES]} />
-      <Table rows={rows} columns={[{ label: 'Order', render: (o) => <div><p className="font-medium">{orderNo(o.id)}</p><p className="text-xs text-ink/50">{dateTimeFmt(o.created_at)}</p></div> }, { label: 'Customer', render: (o) => d.profiles.find((p) => p.id === o.customer_id)?.full_name }, { label: 'Artisan', render: (o) => d.artisans.find((a) => a.id === o.artisan_id)?.display_name }, { label: 'Total', render: (o) => <span className="tabular">{inr(o.total)}</span> }, { label: 'Payment', render: (o) => o.payment_method === 'cod' ? 'COD' : 'Test' }, { label: 'Status', render: (o) => <StatusBadge status={o.status} /> }, { label: '', render: (o) => !['delivered', 'cancelled'].includes(o.status) && <button className="btn-ghost btn-sm !text-red-700" onClick={() => cancel(o)}>Cancel</button> }]} />
+      <PageHeader
+        title="Orders"
+        actions={
+          <button
+            className="btn-outline"
+            onClick={() => downloadCSV(
+              d.orders.map((o) => ({
+                order: orderNo(o.id),
+                date: o.created_at.slice(0, 10),
+                status: o.status,
+                total: o.total,
+                payment: o.payment_method,
+                city: o.shipping_address?.city
+              })),
+              'orders.csv'
+            )}
+          >
+            <Download size={15} />Export
+          </button>
+        }
+      />
+
+      <Tabs
+        value={tab}
+        onChange={setTab}
+        className="mb-4"
+        tabs={['all', ...ORDER_STATUSES]}
+      />
+
+      <Table
+        rows={rows}
+        columns={[
+          {
+            label: 'Order',
+            render: (o) => (
+              <div>
+                <p className="font-medium">{orderNo(o.id)}</p>
+                <p className="text-xs text-ink/50">
+                  {dateTimeFmt(o.created_at)}
+                </p>
+              </div>
+            )
+          },
+          {
+            label: 'Customer',
+            render: (o) =>
+              d.profiles.find((p) => p.id === o.customer_id)?.full_name
+          },
+          {
+            label: 'Artisan',
+            render: (o) =>
+              d.artisans.find((a) => a.id === o.artisan_id)?.display_name
+          },
+          {
+            label: 'Total',
+            render: (o) => (
+              <span className="tabular">{inr(o.total)}</span>
+            )
+          },
+          {
+            label: 'Payment',
+            render: (o) =>
+              o.payment_method === 'cod' ? 'COD' : 'Test'
+          },
+          {
+            label: 'Status',
+            render: (o) => <StatusBadge status={o.status} />
+          },
+          {
+            label: 'Actions',
+            render: (o) => (
+              <div className="flex flex-wrap gap-2">
+                {nextStatus[o.status] && (
+                  <button
+                    className="btn-forest btn-sm"
+                    onClick={() => updateStatus(o, nextStatus[o.status])}
+                  >
+                    Mark {nextStatus[o.status]}
+                  </button>
+                )}
+
+                {!['delivered', 'cancelled'].includes(o.status) && (
+                  <button
+                    className="btn-ghost btn-sm !text-red-700"
+                    onClick={() => cancel(o)}
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            )
+          }
+        ]}
+      />
     </div>
   )
 }
