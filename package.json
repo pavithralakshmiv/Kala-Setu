@@ -2,7 +2,7 @@
   "name": "kalasetu",
   "version": "1.0.0",
   "private": true,
-  "description": "KalaSetu \u2013 Local Artisan & Handicraft Marketplace. Connecting Artisans, Preserving Traditions.",
+  "description": "KalaSetu – Local Artisan & Handicraft Marketplace. Connecting Artisans, Preserving Traditions.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +13,8 @@
     "check": "node scripts/check-syntax.mjs && node scripts/test-demo.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "@hookform/resolvers": "^3.9.0",
     "@supabase/supabase-js": "^2.45.4",
     "framer-motion": "^11.11.9",
@@ -25,6 +27,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
