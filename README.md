@@ -1,6 +1,5 @@
+# KalaSetu – Local Artisan & Handicraft Marketplace
 
-<<<<<<< HEAD
-=======
 A digital marketplace connecting local artisans with customers to promote traditional Indian handicrafts, support artisan communities, and preserve cultural heritage.
 
 ## About
@@ -116,4 +115,3 @@ To create a digital platform that supports local artisans, increases the visibil
 ---
 
 **Built with the aim of supporting artisans and preserving India's craft heritage.**
->>>>>>> a98191a (Enhance README with project details and setup guide)
