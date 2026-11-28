@@ -1,135 +1,117 @@
 # KalaSetu – Local Artisan & Handicraft Marketplace
 
-**Connecting Artisans, Preserving Traditions.**
+A digital marketplace connecting local artisans with customers to promote traditional Indian handicrafts, support artisan communities, and preserve cultural heritage.
 
-KalaSetu is a digital marketplace designed to connect local artisans, customers, NGOs and communities through traditional Indian handicrafts. It brings handmade products, artisan stories, craft heritage and community engagement together in one platform.
+## About
 
-## ✨ Overview
+KalaSetu is a marketplace platform designed to bring traditional handicrafts into the digital world. It enables customers to explore handmade products, discover artisans, and connect with India's diverse craft traditions.
 
-KalaSetu aims to support local artisans and promote India's traditional craft heritage by providing a digital space to showcase, discover and explore handcrafted products.
+## Features
 
-## 🚀 Features
+- **Marketplace:** Explore and discover handmade products.
+- **Role-Based Access:** Customer, Artisan, NGO, and Admin roles.
+- **Authentication:** User registration, login, and profile management.
+- **Artisan Verification:** Verification workflows for artisans and NGOs.
+- **Order Management:** Manage and track marketplace orders.
+- **Community:** Artisan stories, community features, and events.
+- **Responsive UI:** Designed for desktop, tablet, and mobile devices.
+- **Android App:** Packaged as an Android application using Capacitor.
 
-- **Marketplace:** Explore and discover handcrafted products.
-- **Artisan Profiles:** Dedicated spaces for artisans and their products.
-- **Multi-role Platform:** Customer, Artisan, NGO and Admin experiences.
-- **Craft Heritage:** Discover Indian art forms, crafts and cultural traditions.
-- **Community:** Community feed and engagement features.
-- **Shopping Experience:** Cart, orders and product details.
-- **Search & Discovery:** Find crafts and products.
-- **Dashboards:** Role-specific interfaces and management tools.
-- **Admin Console:** Platform administration and moderation features.
-- **Demo Mode:** Explore the application without configuring a backend.
-- **Progressive Web App:** PWA support for a modern app-like experience.
+## Tech Stack
 
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| React | Frontend |
-| Vite | Development server and build tool |
-| Tailwind CSS | Styling |
-| React Router | Navigation |
-| Framer Motion | Animations |
-| Recharts | Charts and visualizations |
-| Lucide | Icons |
-| React Hook Form | Form handling |
-| Zod | Validation |
-| Supabase | Database, authentication, storage and backend |
+| React | Frontend development |
+| JavaScript | Application logic |
+| Supabase | Backend services and authentication |
 | PostgreSQL | Database |
-| Vercel | Deployment |
+| HTML & CSS | UI and styling |
+| Capacitor | Android application |
+| Git & GitHub | Version control |
 
-## 👥 User Roles
+## Project Structure
 
-- **Customer:** Discover crafts, explore products and shop.
-- **Artisan:** Showcase and manage handcrafted products.
-- **NGO:** Community and organization-related features.
-- **Admin:** Platform management and moderation.
+```text
+KalaSetu/
+├── src/                   # React application
+├── public/                # Static assets
+├── android/                # Android native project
+├── supabase/               # Backend functions/configuration
+├── capacitor.config.json    # Capacitor configuration
+├── package.json
+└── README.md
+```
 
-## 💻 Run Locally
+## Getting Started
 
 ### 1. Clone the repository
 
-\`\`\`bash
-git clone https://github.com/pavithralakshmiv/KalaSetu.git
-
-cd KalaSetu
-\`\`\`
+```bash
+git clone https://github.com/pavithralakshmiv/Kala-Setu.git
+cd Kala-Setu
+```
 
 ### 2. Install dependencies
 
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
-### 3. Start the development server
+### 3. Configure environment variables
 
-\`\`\`bash
+Create a `.env.local` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+Replace the values with your Supabase project credentials.
+
+### 4. Run the application
+
+```bash
 npm run dev
-\`\`\`
+```
 
-### 4. Open in your browser
+### 5. Build the application
 
-http://localhost:5173
+```bash
+npm run build
+```
 
-## 🧪 Demo Mode
+## Android Build
 
-KalaSetu supports users to explore the platform without connecting Supabase.
+KalaSetu can also be built as an Android application using Capacitor.
 
-**Demo password:** \`Demo@1234\`
+```bash
+npm run build
+npx cap sync android
+```
 
-| Role | Demo Email |
-|---|---|
-| Customer | customer@demo.kalasetu |
-| Artisan | artisan@demo.kalasetu |
-| NGO | ngo@demo.kalasetu |
-| Admin | admin@demo.kalasetu |
+To build the debug APK using Gradle:
 
-Admin login: \`/admin/login\`
+```bash
+cd android
+.\gradlew assembleDebug
+```
 
-Demo mode uses sample data stored in the browser and is intended for exploration and testing.
+The APK is generated at:
 
-## ☁️ Backend Setup
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
+```
 
-KalaSetu uses Supabase for authentication, database, storage and backend services.
+## Environment & Security
 
-1. Create a project on [Supabase](https://supabase.com).
-2. Execute the SQL setup files available in the \`supabase/\` directory in the documented order.
-3. Configure the environment variables using the provided \`.env.example\`.
-4. Run the application with \`npm run dev\`.
+- Environment variables are excluded from version control.
+- Supabase Row Level Security (RLS) policies are used to protect database access.
+- Never expose private service-role keys in the frontend.
 
-## 📂 Project Structure
+## Project Goal
 
-\`\`\`
-KalaSetu/
-├── public/
-├── src/
-│   ├── components/
-│   ├── context/
-│   ├── hooks/
-│   ├── layouts/
-│   ├── lib/
-│   ├── pages/
-│   └── services/
-├── supabase/
-├── scripts/
-├── docs/
-├── package.json
-└── README.md
-\`\`\`
-
-## 🔍 Testing
-
-Run the project's checks with:
-
-\`\`\`bash
-npm run check
-\`\`\`
-
-## 🌱 Vision
-
-KalaSetu aims to make traditional handicrafts more discoverable, help local artisans reach wider audiences and create a digital community around India's rich cultural heritage.
+To create a digital platform that supports local artisans, increases the visibility of traditional handicrafts, and connects handmade products with a wider audience.
 
 ---
 
-*Built to celebrate craftsmanship, culture and creativity.*
+**Built with the aim of supporting artisans and preserving India's craft heritage.**
