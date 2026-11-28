@@ -1,5 +1,13 @@
 # KalaSetu – Local Artisan & Handicraft Marketplace
 
+<p align="center">
+  <img src="./KalaSetu%20App%20UI%20Showcase%20Poster%281%29.png" alt="KalaSetu Mobile App UI Showcase" width="100%">
+</p>
+
+<p align="center">
+  **Connecting Artisans, Preserving Traditions.**
+</p>
+
 A digital marketplace connecting local artisans with customers to promote traditional Indian handicrafts, support artisan communities, and preserve cultural heritage.
 
 ## About
@@ -35,9 +43,9 @@ KalaSetu is a marketplace platform designed to bring traditional handicrafts int
 KalaSetu/
 ├── src/                   # React application
 ├── public/                # Static assets
-├── android/                # Android native project
-├── supabase/               # Backend functions/configuration
-├── capacitor.config.json    # Capacitor configuration
+├── android/               # Android native project
+├── supabase/              # Backend functions/configuration
+├── capacitor.config.json  # Capacitor configuration
 ├── package.json
 └── README.md
 ```
@@ -114,4 +122,6 @@ To create a digital platform that supports local artisans, increases the visibil
 
 ---
 
-**Built with the aim of supporting artisans and preserving India's craft heritage.**
+<p align="center">
+  **Built with the aim of supporting artisans and preserving India's craft heritage.**
+</p>
