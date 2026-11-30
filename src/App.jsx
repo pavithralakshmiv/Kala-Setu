@@ -1,3 +1,4 @@
+import BackButtonHandler from './components/BackButtonHandler'
 import { Suspense, lazy, useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
@@ -64,6 +65,7 @@ const [splash, setSplash] = useState(true)
 const done = () => setSplash(false)
   return (
     <>
+    <BackButtonHandler />
       <AnimatePresence>{splash && <Splash onDone={done} />}</AnimatePresence>
       {loading ? <FullLoader /> : (
         <Suspense fallback={<FullLoader />}>
