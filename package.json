@@ -14,7 +14,10 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/network": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
     "@hookform/resolvers": "^3.9.0",
     "@supabase/supabase-js": "^2.45.4",
     "framer-motion": "^11.11.9",

@@ -59,9 +59,9 @@ function NotFound() {
 }
 
 export default function App() {
-  const { loading } = useAuth()
-  const [splash, setSplash] = useState(() => !sessionStorage.getItem('kalasetu_splash'))
-  const done = () => { sessionStorage.setItem('kalasetu_splash', '1'); setSplash(false) }
+ const { loading } = useAuth()
+const [splash, setSplash] = useState(true)
+const done = () => setSplash(false)
   return (
     <>
       <AnimatePresence>{splash && <Splash onDone={done} />}</AnimatePresence>

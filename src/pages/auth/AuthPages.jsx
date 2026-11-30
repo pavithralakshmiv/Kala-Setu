@@ -15,7 +15,10 @@ import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../../lib/demoData'
 
 /* ---------- Splash (shown once per session) ---------- */
 export function Splash({ onDone }) {
-  useEffect(() => { const t = setTimeout(onDone, 1700); return () => clearTimeout(t) }, [onDone])
+ useEffect(() => {
+  const t = setTimeout(onDone, 2500)
+  return () => clearTimeout(t)
+}, [onDone])
   return (
     <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-terracotta bg-pattern-dark text-ivory" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <div className="text-center">
